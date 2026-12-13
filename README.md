@@ -25,6 +25,10 @@ This mod supports upgrading worlds with features that were introduced in the fol
 #### Structures
 - Nether fossils (Dried Ghasts)
 
+### 26.3
+#### Structures
+- Abandoned camps
+
 ## How to upgrade a world
 > [!WARNING]
 > The upgrade process is not idempotent!
@@ -44,3 +48,13 @@ For example, the JVM argument `-Dworldupgrader.versions=1.21.5,1.21.6` will appl
 5. Load the world you want to upgrade (this may take long time!)
 6. Uninstall the mod
 7. Remove the JVM argument from your launcher profile or server command
+
+Individual upgrade types can be controlled via the following JVM arguments:
+
+| Property                                    | Description                                             | Default value |
+|---------------------------------------------|---------------------------------------------------------|---------------|
+| `worldupgrader.decoration_upgrades.enabled` | Whether to upgrade decorations (e.g. leaf litter).      | `true`        |
+| `worldupgrader.feature_upgrades.enabled`    | Whether to upgrade features (e.g. firefly bushes).      | `true`        |
+| `worldupgrader.entity_upgrades.enabled`     | Whether to upgrade entities (e.g. chicken variants).    | `true`        |
+| `worldupgrader.structure_upgrades.enabled`  | Whether to upgrade decorations (e.g. nether fossils).   | `true`        |
+| `worldupgrader.new_structures.enabled`      | Whether to place new structures (e.g. abandoned camps). | `false`       |
