@@ -54,7 +54,7 @@ abstract class VariantEntityUpgrade(
             .orElse(BlockPos.ZERO)!!
         val currentVariant = entity.read("variant", Identifier.CODEC)
         if (currentVariant.isEmpty || currentVariant.get() == defaultVariant) {
-            val updatedVariant = variant(pos, level, chunk.getNoiseBiome(pos.x, pos.y, pos.z))
+            val updatedVariant = variant(pos, level, chunk.getBiome(pos.x, pos.y, pos.z))
             entity.store("variant", Identifier.CODEC, updatedVariant)
         }
     }

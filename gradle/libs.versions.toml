@@ -1,8 +1,8 @@
 [versions]
-minecraft = "26.3"
-kotlin = "2.4.20"
-fabric-loader = "0.19.5"
-fabric-kotlin = "1.14.1+kotlin.2.4.20"
+minecraft = "26.4"
+kotlin = "2.5.0"
+fabric-loader = "0.20.1"
+fabric-kotlin = "1.14.4+kotlin.2.5.0"
 
 [libraries]
 minecraft-fabric = { module = "com.mojang:minecraft", version.ref = "minecraft" }
@@ -10,5 +10,5 @@ fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-l
 fabric-kotlin = { module = "net.fabricmc:fabric-language-kotlin", version.ref = "fabric-kotlin" }
 
 [plugins]
-fabricloom = { id = "net.fabricmc.fabric-loom", version = "1.17-SNAPSHOT" }
+fabricloom = { id = "net.fabricmc.fabric-loom", version = "1.19-SNAPSHOT" }
 kotlin = { id = 'org.jetbrains.kotlin.jvm', version.ref = "kotlin" }

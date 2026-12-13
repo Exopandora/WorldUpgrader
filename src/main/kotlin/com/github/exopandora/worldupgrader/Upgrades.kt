@@ -80,7 +80,7 @@ data class VersionUpgrade(
     
     fun merge(other: VersionUpgrade): VersionUpgrade {
         val result = dimension2upgrades.toMutableMap()
-        other.dimension2upgrades.forEach { (key, upgrade) ->
+        other.dimension2upgrades.forEach { [key, upgrade] ->
             result.compute(key) { _, v ->
                 v?.merge(upgrade) ?: upgrade
             }

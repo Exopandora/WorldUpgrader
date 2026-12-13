@@ -41,7 +41,6 @@ import java.nio.file.Path
 import java.util.*
 import java.util.function.Supplier
 import java.util.stream.Collectors
-import kotlin.Boolean
 import kotlin.io.path.name
 import kotlin.math.max
 
@@ -65,7 +64,7 @@ fun upgrade(server: MinecraftServer) {
     val registryAccess = server.registryAccess()
     val biome2features = createBiomeFeatureMap(registryAccess)
     val biomeRegistry = registryAccess.lookupOrThrow(Registries.BIOME)
-    biome2features.forEach { (biome, features) ->
+    biome2features.forEach { [biome, features] ->
         logger.info("${biomeRegistry.getKey(biome)}=${features.joinToString(",")}")
     }
     server.levelKeys().forEach { dimensionKey ->
@@ -127,7 +126,7 @@ private fun createBiomeFeatureMap(
 private fun createBiome2upgrades(
     levelUpgrade: LevelUpgrade,
     biome2features: Map<Biome, Set<ResourceKey<Feature>>>
-) = biome2features.mapValues { (_, features) ->
+) = biome2features.mapValues { [_, features] ->
         UpgradeSet(
             levelUpgrade.decorationUpgrades.filter { upgrade -> upgrade.features.intersect(features).isNotEmpty() }.toSet(),
             features.intersect(levelUpgrade.featureUpgrades)
@@ -145,7 +144,7 @@ private fun upgradeLevel(
     val level = server.getLevel(dimension)!!
     val biome2upgrades = createBiome2upgrades(levelUpgrade, biome2features)
     logger.info("${level.dimension().identifier()} biomes to upgrades:")
-    biome2upgrades.forEach { (biome, features) ->
+    biome2upgrades.forEach { [biome, features] ->
         logger.info("${biomeRegistry.getKey(biome)}=${features}")
     }
     val chunkCache = level.chunkSource
@@ -166,7 +165,7 @@ private fun upgradeLevel(
         val structureRegistry = server.registryAccess().lookupOrThrow(Registries.STRUCTURE)
         val structureUpgrades = levelUpgrade.structureUpgrades.flatMap { upgrade -> upgrade.structures.map { it to upgrade } }
             .groupBy({ it.first }, { it.second })
-            .mapKeys { (key, _) -> structureRegistry.getValueOrThrow(key) }
+            .mapKeys { [key, _] -> structureRegistry.getValueOrThrow(key) }
         forEachChunk(server, chunkCache, dimensionPath.resolve("region"), regionFileStorage) { chunkPos, _ ->
             upgradeChunk(level, level.chunkAt(chunkPos), generatorConfig, biome2upgrades, structureUpgrades, levelUpgrade.newStructures)
         }
@@ -266,7 +265,7 @@ private fun upgradeChunk(
     logger.info("Upgrading chunk ${level.dimension().identifier()} ${chunk.pos}")
     
     if (structure2upgrades.isNotEmpty() && chunk.allReferences.isNotEmpty()) {
-        structure2upgrades.forEach { (structure, structureUpgrades) ->
+        structure2upgrades.forEach { [structure, structureUpgrades] ->
             chunk.getStartForStructure(structure)?.let { structureStart ->
                 structureUpgrades.forEach { it.upgrade(chunk, level, structureStart) }
             }
@@ -452,7 +451,6 @@ private fun tryGenerateStructure(
     climateSampler: Climate.Sampler,
 ): Boolean {
     val structure = selected.structure().value()
-    val references = ChunkGeneratorAccessor.invokeFetchReferences(structureManager, centerChunk, structure)
     val biomeAllowedForStructure: HolderSet<Biome> = structure.biomes()
     val biomePredicate = { value: Holder<Biome> -> biomeAllowedForStructure.contains(value) }
     val start = structure.generate(
@@ -466,11 +464,10 @@ private fun tryGenerateStructure(
         structureTemplateManager,
         seed,
         sourceChunkPos,
-        references,
         centerChunk,
         biomePredicate,
     )
-    if (start.isValid) {
+    if (start != null) {
         structureManager.setStartForStructure(structure, start, centerChunk)
         return true
     } else {
